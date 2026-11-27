@@ -40,9 +40,9 @@ $password = '';
 
 | Email | Password | Role |
 | --- | --- | --- |
-| `esther@example.com` | `Recipe123!` | Administrator |
-| `alice@example.com` | `Recipe123!` | User |
-| `john@example.com` | `Recipe123!` | User |
+| `esther@gmail.com` | `esther123` | Administrator |
+| `alice@gmail..com` | `alice123` | User |
+| `john@gmail..com` | `john123` | User |
 
 ## Database Tables
 
@@ -76,7 +76,7 @@ $password = '';
 | --- | --- | --- | --- |
 | TC-01 | Happy | Import both SQL files | Database and demo data are created |
 | TC-02 | Happy | Register with valid unique details | Account is created and user is logged in |
-| TC-03 | Happy | Log in with `alice@example.com` / `Recipe123!` | User is authenticated |
+| TC-03 | Happy | Log in with `alice@gmail.com` / `alice123` | User is authenticated |
 | TC-04 | Happy | Add a complete recipe | Recipe appears in dashboard and catalogue |
 | TC-05 | Happy | Edit an owned recipe | Updated details are saved |
 | TC-06 | Happy | Delete an owned recipe | Recipe and linked data are removed |
@@ -106,6 +106,6 @@ Record the date, result, and screenshot or short explanation for every test case
 ## Troubleshooting
 
 - **Database error:** Import `schema.sql`, start MySQL, and verify `config/databases.php`.
-- **Login failure:** Use `alice@example.com` and `Recipe123!` after importing `seed.sql`.
+- **Login failure:** Use `alice@gmail.com` and `alice123` after importing `seed.sql`.
 - **Page not found:** Confirm the project is inside `C:\xampp\htdocs\recipe_sharing_system`.
 - **Missing styles or images:** Access the site through `http://localhost/recipe_sharing_system/`.
