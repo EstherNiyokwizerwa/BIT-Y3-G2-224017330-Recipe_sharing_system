@@ -1,84 +1,111 @@
 # Recipe Sharing System
 
-**Student Name:** NIYOKWIZERWA Esther  
+**Student:** NIYOKWIZERWA Esther  
 **Registration Number:** 224017330  
-**Project Title:** Online Recipe Sharing System  
-**Course:** Web Programming 
+**Course:** Web Programming  
+**Project:** Online Recipe Sharing System
 
-## Project Description
+## Summary
 
-The Recipe Sharing System is a PHP and MySQL web application developed for users to register, share recipes, search content, rate and comment on recipes, and save favourites.
+A PHP/MySQL recipe-sharing application for registration and login, recipe CRUD operations, search, ratings, comments, favourites, and profile management. It uses PDO prepared statements, password hashing, sessions, CSRF protection, form validation, and HTML escaping.
 
-## Main Features
+## Technologies
 
-- User registration and login
-- Create, edit, and delete recipes
-- Upload recipe images
-- Search recipes by title or ingredients
-- View recipe details
-- Add recipes to favourites
-- Rate recipes from 1 to 5 stars
-- Add comments to recipes
-- Update profile information
-- View personal recipe statistics
-
-## Technologies Used
-
-- HTML
-- CSS
-- JavaScript
+- HTML5, CSS3, JavaScript
 - PHP
-- MySQL
-- XAMPP
-- PDO for database connection
+- MySQL/MariaDB
+- PDO
+- XAMPP (Apache and MySQL)
 
-## Project Files
+## Setup
 
-- `index.php`, `register.php`, `login.php`, `dashboard.php`, and `profile.php` manage the main pages.
-- `add_recipe.php`, `edit_recipe.php`, `delete_recipe.php`, `view_recipe.php`, and `favorites.php` manage recipes.
-- `config/schema.sql` creates the database; `config/seed.sql` provides demo data.
-
-## Database Entities
-
-- `users` — `user_id` (PK), username, email, password_hash, role, created_at
-- `recipes` — `recipe_id` (PK), `user_id` (FK), title, ingredients, instructions, prep_time, image_url
-- `ratings` — `rating_id` (PK), `recipe_id` (FK), `user_id` (FK), stars (1-5), comment
-- `favorites` — `fav_id` (PK), `user_id` (FK), `recipe_id` (FK), saved_at
-
-## Installation Steps
-
-1. Copy the project folder into `C:\xampp\htdocs\`.
+1. Copy the project to `C:\xampp\htdocs\recipe_sharing_system`.
 2. Start Apache and MySQL in XAMPP.
 3. Open `http://localhost/phpmyadmin`.
-4. Import `config/schema.sql`.
-5. Optionally, import `config/seed.sql`.
-6. Update database details in `config/databases.php` if required.
-7. Open `http://localhost/recipe_sharing_system/`.
+4. Import `config/schema.sql`, then `config/seed.sql`.
+5. Confirm database settings in `config/databases.php`.
+6. Open `http://localhost/recipe_sharing_system/`.
 
-## Database Configuration
+## Database Credentials
 
 ```php
 $host = '127.0.0.1';
+$port = '3306';
 $dbname = 'recipe_sharing_system';
 $username = 'root';
 $password = '';
 ```
 
-## Demo Login
+## Demo Accounts
 
-Email: `alice@gmail.com`  
-Password: `alice123`
+| Email | Password | Role |
+| --- | --- | --- |
+| `esther@example.com` | `Recipe123!` | Administrator |
+| `alice@example.com` | `Recipe123!` | User |
+| `john@example.com` | `Recipe123!` | User |
 
-The demo accounts are created when `config/seed.sql` is imported.
+## Database Tables
 
-## How to Use
+| Table | Purpose |
+| --- | --- |
+| `users` | Accounts, password hashes, and roles |
+| `recipes` | Recipe details and owner |
+| `ratings` | One rating/comment per user and recipe |
+| `favorites` | Recipes saved by users |
 
-Create an account or log in, add a recipe, then browse recipes from the home page. Users can open a recipe to view details, rate it, leave a comment, or save it as a favourite.
+## Main Routes
 
-## Security
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `index.php` | Public | Search and browse recipes |
+| `register.php` | Public | Register |
+| `login.php` | Public | Log in |
+| `logout.php` | Logged-in | Log out |
+| `dashboard.php` | Logged-in | Manage owned recipes |
+| `add_recipe.php` | Logged-in | Create recipe |
+| `edit_recipe.php?id=<id>` | Recipe owner | Edit recipe |
+| `delete_recipe.php` | Recipe owner | Delete recipe by POST |
+| `view_recipe.php?id=<id>` | Public | View details |
+| `rate_recipe.php` | Logged-in | Add or update rating/comment |
+| `favorites.php` | Logged-in | Manage favourites |
+| `profile.php` | Logged-in | Update profile |
 
-The project validates form input, uses password hashing, prepared PDO statements, CSRF tokens, session authentication, and HTML output escaping.
+## Test Plan
 
-## Conclusion
+| ID | Type | Test | Expected result |
+| --- | --- | --- | --- |
+| TC-01 | Happy | Import both SQL files | Database and demo data are created |
+| TC-02 | Happy | Register with valid unique details | Account is created and user is logged in |
+| TC-03 | Happy | Log in with `alice@example.com` / `Recipe123!` | User is authenticated |
+| TC-04 | Happy | Add a complete recipe | Recipe appears in dashboard and catalogue |
+| TC-05 | Happy | Edit an owned recipe | Updated details are saved |
+| TC-06 | Happy | Delete an owned recipe | Recipe and linked data are removed |
+| TC-07 | Happy | Search by title or ingredient | Matching recipes are displayed |
+| TC-08 | Happy | Add and remove a favourite | Favourite is added, then removed |
+| TC-09 | Happy | Submit a 1-5 star rating and comment | Rating/comment is saved once per user and recipe |
+| TC-10 | Happy | Update profile with valid details | Profile changes are saved |
+| TC-11 | Happy | Log out | Session ends and protected routes require login |
+| TC-12 | Failure | Register an existing email or username | Registration is rejected |
+| TC-13 | Failure | Enter an incorrect login password | Login is rejected; no session is created |
+| TC-14 | Failure | Submit mismatched or incomplete registration data | Validation error appears; account is not created |
+| TC-15 | Failure | Open `dashboard.php` while logged out | User is redirected to login |
+| TC-16 | Failure | Edit/delete another user's recipe | Operation is rejected; recipe remains unchanged |
+| TC-17 | Failure | Submit missing or invalid recipe fields | Recipe is not saved; validation feedback appears |
+| TC-18 | Failure | Submit a rating outside 1-5 | Invalid rating is rejected |
+| TC-19 | Failure | Search for text with no matches | Empty/no-match state is displayed |
+| TC-20 | Failure | Stop MySQL or use wrong credentials | A safe database connection error is shown |
 
-This project demonstrates how HTML, CSS, JavaScript, PHP, and MySQL can work together to create an interactive recipe-sharing website.
+## Test Evidence
+
+Record the date, result, and screenshot or short explanation for every test case.
+
+| Date | Test ID | Result | Evidence |
+| --- | --- | --- | --- |
+| YYYY-MM-DD | TC-01 to TC-20 | Pass/Fail | Screenshot or test log |
+
+## Troubleshooting
+
+- **Database error:** Import `schema.sql`, start MySQL, and verify `config/databases.php`.
+- **Login failure:** Use `alice@example.com` and `Recipe123!` after importing `seed.sql`.
+- **Page not found:** Confirm the project is inside `C:\xampp\htdocs\recipe_sharing_system`.
+- **Missing styles or images:** Access the site through `http://localhost/recipe_sharing_system/`.
