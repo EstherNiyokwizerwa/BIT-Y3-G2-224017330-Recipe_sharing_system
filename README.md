@@ -1,6 +1,6 @@
 # Recipe Sharing System
 
-**Student Name:** NIYOKWIZERA Esther  
+**Student Name:** NIYOKWIZERWA Esther  
 **Registration Number:** 224017330  
 **Project Title:** Online Recipe Sharing System  
 **Course:** Web Programming 
